@@ -1,0 +1,8 @@
+{
+  "name": "AI Video Editor Pro",
+  "description": "A professional-grade suite with AI image/voice gen and stock searching.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

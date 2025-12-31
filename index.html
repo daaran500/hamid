@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tectonic Pulse Synthesis | AI Creative Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    :root {
+      --obsidian: #050508;
+      --zinc-950: #09090b;
+      --zinc-900: #18181b;
+      --zinc-800: #27272a;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --cyan-400: #22d3ee;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--obsidian);
+      color: #f0f0f0;
+      font-family: 'Inter', sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); border-radius: 10px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--blue-600); }
+
+    .CodeMirror { height: 100%; font-family: 'JetBrains Mono', monospace; font-size: 11px; background: transparent !important; color: #fff !important; }
+    .CodeMirror-gutters { background: rgba(0,0,0,0.3) !important; border-right: 1px solid rgba(255,255,255,0.05); }
+    .CodeMirror-linenumber { color: #555 !important; }
+
+    @keyframes refractive-sweep {
+      0% { transform: translateX(-150%) skewX(-20deg); opacity: 0; }
+      20% { opacity: 0.15; }
+      100% { transform: translateX(150%) skewX(-20deg); opacity: 0; }
+    }
+
+    .refractive-overlay::after {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      animation: refractive-sweep 3s infinite ease-in-out; pointer-events: none;
+    }
+
+    @media print {
+        header, .w-\[320px\], .w-\[340px\], .h-\[10px\], .h-10, button, .z-50 { display: none !important; }
+        .flex-1 { width: 100% !important; height: auto !important; overflow: visible !important; }
+        #root { background: white !important; color: black !important; }
+        canvas, img { break-inside: avoid; }
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="./index.tsx"></script>
+</body>
+</html>
